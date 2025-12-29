@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="container" style="border:2px solid #007bff;padding:20px;">
+  <p>Original content</p>
+</div>
+<button onclick="addItem()">Add</button>
+<button onclick="removeItem()">Remove</button>
+
+<script>
+const container = document.getElementById('container');
+
+function addItem() {
+  const newDiv = document.createElement('div');  // Create element [web:7]
+  newDiv.textContent = `New item ${container.children.length + 1}`;
+  newDiv.style.cssText = 'background:lightgreen;padding:10px;margin:5px;border-radius:5px;';
+  container.appendChild(newDiv);  // Add to DOM [web:31]
+}
+
+function removeItem() {
+  if (container.lastChild) {
+    container.removeChild(container.lastChild);  // Remove last child [web:40]
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="canvas" width="400" height="300" style="border:2px solid #000;"></canvas>
+<button onclick="draw()">Draw Shapes</button>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+function draw() {
+  ctx.clearRect(0,0,400,300);  // Clear canvas
+  
+  // Circle (Red filled)
+  ctx.beginPath();
+  ctx.arc(100, 80, 40, 0, Math.PI*2);
+  ctx.fillStyle = 'red';
+  ctx.fill();
+  ctx.strokeStyle = 'darkred';
+  ctx.stroke();
+  
+  // Rectangle (Blue filled)
+  ctx.fillStyle = 'blue';
+  ctx.fillRect(200, 50, 80, 60);
+  
+  // Triangle (Green filled)
+  ctx.beginPath();
+  ctx.moveTo(50, 200);
+  ctx.lineTo(150, 200);
+  ctx.lineTo(100, 140);
+  ctx.closePath();
+  ctx.fillStyle = 'green';
+  ctx.fill();
+  ctx.strokeStyle = 'darkgreen';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+draw();  // Initial draw
+</script>
+</body>
+</html>

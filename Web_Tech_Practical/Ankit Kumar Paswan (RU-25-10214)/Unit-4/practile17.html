@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="box" style="padding:20px;border:2px solid;">Click/Hover/Enter</div>
+<p id="log">Ready</p>
+<button id="toggle">Toggle</button>
+
+<script>
+const box=document.getElementById('box'),log=document.getElementById('log'),toggle=document.getElementById('toggle');
+let active=true;
+
+const click=()=>log.textContent='Click!';
+const over=()=>log.textContent='Hover!';
+const key=e=>e.key=='Enter'&& (log.textContent='Enter!');
+
+function add(){box.addEventListener('click',click);box.addEventListener('mouseover',over);box.addEventListener('keydown',key);active=true;}
+function remove(){box.removeEventListener('click',click);box.removeEventListener('mouseover',over);box.removeEventListener('keydown',key);active=false;}
+
+add(); toggle.onclick=()=>active?remove():add();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.hidden { display: none; }        /* Hide class */
+.active { background: yellow; color: red; padding: 10px; }  /* Toggle class */
+.box { margin: 10px; padding: 20px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<div id="box1" class="box">Content 1 - Click to Hide/Show</div>
+<div id="box2" class="box hidden">Content 2 - Already Hidden</div>
+<button onclick="toggleBox('box1')">Toggle Box 1</button>
+<button onclick="toggleBox('box2')">Toggle Box 2</button>
+<button id="styleBtn">Toggle Style Class</button>
+
+<script>
+function toggleBox(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('hidden');  // Add/remove hidden class [web:42]
+}
+
+document.getElementById('styleBtn').onclick = () => {
+  document.querySelector('.box').classList.toggle('active');  // Toggle CSS class [web:36]
+};
+</script>
+</body>
+</html>
